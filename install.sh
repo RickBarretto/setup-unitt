@@ -8,16 +8,7 @@ fail() {
 
 stage="$(cd "$1" && pwd)"
 bin_dir="$stage/bin"
-version="${UNITT_VERSION#v}"
-distribution="$UNITT_DISTRIBUTION"
-version_pattern='^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z]+([.-][0-9A-Za-z]+)*)?$'
-plugin_pattern='^[a-zA-Z0-9][a-zA-Z0-9_-]*$'
-
-[[ "$version" =~ $version_pattern ]] || fail "Expected an exact Unitt version."
-case "$distribution" in
-    bundled|script) ;;
-    *) fail "Expected distribution 'bundled' or 'script'." ;;
-esac
+source "$(dirname "${BASH_SOURCE[0]}")/package-inputs.sh"
 
 launcher=unitt
 package_root="$HOME/.arturo/packages"
@@ -35,6 +26,12 @@ esac
 
 install_package() {
     local name="$1" pin="$2"
+    if [[ "$os" == freebsd && -d "$stage/packages" ]]; then
+        [[ -f "$package_root/specs/$name/$pin.art" &&
+           -f "$package_root/cache/$name/$pin/info.art" ]] ||
+            fail "The host did not stage $name@$pin."
+        return
+    fi
     command -v arturo >/dev/null || fail "Put Arturo on PATH before installing packages."
     for delay in 0 5 15; do
         sleep "$delay"
@@ -46,20 +43,20 @@ install_package() {
     fail "Arturo did not install $name@$pin."
 }
 
-plugins=()
-# Bash 3.2 treats an empty array as unset under nounset.
-while IFS= read -r plugin; do
-    plugin="${plugin%$'\r'}"
-    [[ -n "$plugin" ]] || continue
-    name="${plugin%@*}"
-    pin="${plugin##*@}"
-    [[ "$name" =~ $plugin_pattern && "$name" != unitt && "$pin" =~ $version_pattern ]] ||
-        fail "Expected each plugin in package@version form."
-    for previous in ${plugins[@]+"${plugins[@]}"}; do
-        [[ "${previous%@*}" != "$name" ]] || fail "Plugin $name was specified more than once."
+if [[ "$os" == freebsd && -d "$stage/packages" ]]; then
+    mkdir -p "$package_root"
+    cp -R "$stage/packages/specs" "$stage/packages/cache" "$package_root/"
+    shopt -s nullglob
+    for manifest in "$stage/package-launchers/"*; do
+        entry="$package_root/$(cat "$manifest")"
+        [[ -f "$entry" ]] || fail "Missing staged executable source: $entry"
+        mkdir -p "$package_root/bin"
+        package_launcher="$package_root/bin/${manifest##*/}"
+        printf '#!/usr/bin/env bash\nexec arturo %q "$@"\n' "$entry" > "$package_launcher"
+        chmod +x "$package_launcher"
     done
-    plugins+=("$plugin")
-done <<< "$UNITT_PLUGINS"
+    shopt -u nullglob
+fi
 
 mkdir "$bin_dir"
 if [[ "$distribution" == bundled ]]; then
