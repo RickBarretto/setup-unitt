@@ -18,9 +18,17 @@
     <a href="https://github.com/RickBarretto/setup-unitt/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/RickBarretto/setup-unitt/test.yml?style=flat&amp;colorA=000000&amp;colorB=000000" alt="CI status" /></a>
 </p>
 
-**setup-unitt** is a reusable GitHub Action that installs a pinned
-version of [Unitt] and makes the `unitt` command available to later workflow
-steps.
+[Unitt] is Arturo's test runner. It discovers test specs written in Arturo,
+runs their assertions, and reports failures. When a test fails, its exit
+status lets GitHub Actions fail the job, so projects can catch regressions
+before merging changes.
+
+**setup-unitt** exists so Arturo projects can share the same CI setup. It
+installs a pinned version of Unitt as a bundled executable or an Arturo
+package, installs optional plugins, and puts `unitt` on `PATH` for later
+steps. The same setup works after installing Arturo with [setup-arturo] or
+building the interpreter in the job, so a change to Arturo itself can be
+tested with the binary that change produced.
 
 > [!IMPORTANT]
 > The examples target the first stable release, `v1.0.0`. While that release
