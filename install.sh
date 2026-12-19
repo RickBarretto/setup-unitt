@@ -47,6 +47,7 @@ install_package() {
 }
 
 plugins=()
+# Bash 3.2 treats an empty array as unset under nounset.
 while IFS= read -r plugin; do
     plugin="${plugin%$'\r'}"
     [[ -n "$plugin" ]] || continue
@@ -54,7 +55,7 @@ while IFS= read -r plugin; do
     pin="${plugin##*@}"
     [[ "$name" =~ $plugin_pattern && "$name" != unitt && "$pin" =~ $version_pattern ]] ||
         fail "Expected each plugin in package@version form."
-    for previous in "${plugins[@]}"; do
+    for previous in ${plugins[@]+"${plugins[@]}"}; do
         [[ "${previous%@*}" != "$name" ]] || fail "Plugin $name was specified more than once."
     done
     plugins+=("$plugin")
@@ -96,7 +97,7 @@ fi
 [[ "${installed_version%$'\r'}" == "$version" ]] ||
     fail "Expected Unitt $version, got $installed_version."
 
-for plugin in "${plugins[@]}"; do
+for plugin in ${plugins[@]+"${plugins[@]}"}; do
     install_package "${plugin%@*}" "${plugin##*@}"
 done
 
