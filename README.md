@@ -77,12 +77,7 @@ action's `plugins` input. List the installed module names in Unitt's
 Use from Arturo
 ---------------
 
-The native test migration in [Arturo PR #2907] is the intended integration.
-Bundled mode can supply the test runner while the job's newly built Arturo
-runs the native suite. The [example workflow](example/README.md) shows how
-to wire those together.
-
-[Arturo PR #2907]: https://github.com/arturo-lang/arturo/pull/2907
+[Example workflow](example/README.md)
 
 
 Documentation
