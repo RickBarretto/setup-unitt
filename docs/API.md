@@ -22,5 +22,23 @@ before reporting success. The `bin-dir` output identifies the launcher
 directory on all platforms. Inside a FreeBSD guest, add that directory to the
 guest's `PATH` before running tests.
 
+Native bundle coverage
+----------------------
+
+`v1` requires published Unitt bundles and a passing bundled workflow on
+every native OS and architecture supported by [setup-arturo].
+
+| Target | AMD64 bundle | ARM64 bundle |
+| ------ | ------------ | ------------ |
+| Linux | Published | Published |
+| macOS | Published | Published |
+| Windows | Published | Pending upstream |
+| FreeBSD | Published | Pending upstream |
+
+The published entries refer to [Unitt v4.0.1]. Add Windows ARM64 and FreeBSD
+ARM64 to the bundled CI matrix when an upstream release includes those assets.
+
 [Unitt release layout]: https://github.com/RickBarretto/unitt/blob/v4.0.1/docs/CLI.md
 [arturo-lang/bundler]: https://github.com/arturo-lang/bundler
+[setup-arturo]: https://github.com/arturo-lang/setup-arturo#supported-platforms
+[Unitt v4.0.1]: https://github.com/RickBarretto/unitt/releases/tag/v4.0.1

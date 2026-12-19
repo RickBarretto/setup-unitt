@@ -31,8 +31,9 @@ building the interpreter in the job, so a change to Arturo itself can be
 tested with the binary that change produced.
 
 > [!IMPORTANT]
-> The examples use `v0.1` for the initial Arturo CI integration. `v1` will
-> follow once the integration passes in Arturo's CI.
+> The examples use `v0.1` for the initial Arturo CI integration. `v1`
+> requires a successful Arturo CI integration and a tested Unitt bundle for
+> [every native Arturo target](docs/API.md#native-bundle-coverage).
 
 [At a glance](#at-a-glance) · [Installation](#installation) ·
 [Quick start](#quick-start) · [Run tests](#run-tests) ·
