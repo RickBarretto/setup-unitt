@@ -1,12 +1,21 @@
-<h1 align="center"><i>setup-unitt</i></h1>
+<h1 align="center"><i>setup-unitt ❛<b>Ready, set, test!</b>❜</i></h1>
 
 <p align="center">
     <i>Set up Unitt for Arturo tests in GitHub Actions.</i>
+    <br><br><br>
+    <img src="./docs/arturo-light-mode.png#gh-light-mode-only" alt="Arturo logo" width="20" />
+    <img src="./docs/arturo-dark-mode.png#gh-dark-mode-only" alt="Arturo logo" width="20" />
+    <br>
+    <b>~ CODE IS ART ~</b>
+    <br><br>
 </p>
 
 <p align="center">
-    <a href="https://arturo-lang.io/"><img src="https://img.shields.io/badge/language-Arturo-000000?style=flat" alt="Language: Arturo" /></a>
-    <a href="LICENSE"><img src="https://img.shields.io/github/license/RickBarretto/setup-unitt?style=flat" alt="MIT License" /></a>
+    <a href="https://arturo-lang.io/"><img src="https://img.shields.io/badge/language-Arturo-000000?style=flat&amp;colorA=000000&amp;colorB=000000" alt="Language: Arturo" /></a>
+    &nbsp;
+    <a href="LICENSE"><img src="https://img.shields.io/github/license/RickBarretto/setup-unitt?style=flat&amp;colorA=000000&amp;colorB=000000" alt="MIT License" /></a>
+    &nbsp;
+    <a href="https://github.com/RickBarretto/setup-unitt/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/RickBarretto/setup-unitt/test.yml?style=flat&amp;colorA=000000&amp;colorB=000000" alt="CI status" /></a>
 </p>
 
 **setup-unitt** is a reusable GitHub Action that installs a pinned
@@ -14,7 +23,8 @@ version of [Unitt] and makes the `unitt` command available to later workflow
 steps.
 
 > [!IMPORTANT]
-> Replace `<action-ref>` with the commit or tag of setup-unitt you want to use.
+> The examples target the first stable release, `v1.0.0`. While that release
+> is pending, use a commit SHA from the action branch.
 
 [At a glance](#at-a-glance) · [Installation](#installation) ·
 [Quick start](#quick-start) · [Run tests](#run-tests) ·
@@ -50,7 +60,7 @@ Quick start
 - uses: arturo-lang/setup-arturo@v2
   with:
     token: ${{ github.token }}
-- uses: RickBarretto/setup-unitt@<action-ref>
+- uses: RickBarretto/setup-unitt@v1.0.0
   with:
     version: '4.0.1'
     distribution: script
