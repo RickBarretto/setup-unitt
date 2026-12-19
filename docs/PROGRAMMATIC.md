@@ -2,7 +2,8 @@ Programmatic usage and reporting
 ================================
 
 Use script mode when your Arturo code imports the Unitt package directly.
-Pass the installed plugin's import name in `.plugins:` to load it in each worker.
+Pass the installed plugin's import name in `.plugins:` to load it in each
+worker.
 
 ~~~~ arturo
 import "unitt"!

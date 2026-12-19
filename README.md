@@ -23,13 +23,15 @@ steps.
 
 [Unitt]: https://github.com/RickBarretto/unitt
 
+
 At a glance
 -----------
 
-| Distribution | Installation | Arturo dependency |
-| --- | --- | --- |
-| `bundled` | Download the matching Unitt release archive and keep its worker sources beside the executable. | Arturo runs the test files and installs any requested plugins. |
-| `script` | Install the pinned Unitt package through Arturo and expose its launcher. | Arturo installs and runs Unitt, installs plugins, and runs the test files. |
+| Distribution | Installation                                                                                   | Arturo dependency                                                          |
+| ------------ | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `bundled`    | Download the matching Unitt release archive and keep its worker sources beside the executable. | Arturo runs the test files and installs any requested plugins.             |
+| `script`     | Install the pinned Unitt package through Arturo and expose its launcher.                       | Arturo installs and runs Unitt, installs plugins, and runs the test files. |
+
 
 Installation
 ------------
@@ -39,6 +41,7 @@ step on `PATH`. Choose an exact Unitt version. For bundled mode, the release
 must provide an archive for the test runner's OS and architecture.
 
 [setup-arturo]: https://github.com/arturo-lang/setup-arturo
+
 
 Quick start
 -----------
@@ -54,6 +57,7 @@ Quick start
 - run: unitt --output failures
 ~~~~
 
+
 Run tests
 ---------
 
@@ -61,12 +65,14 @@ Run `unitt` from the project root. It discovers `*.spec.art` files in
 `specs` by default. Use `--binary` to run tests with a specific Arturo
 executable.
 
+
 Write tests
 -----------
 
 For suites that use plugins, list each package and its version in the
 action's `plugins` input. List the installed module names in Unitt's
 `config.art` so each test worker loads them.
+
 
 Use from Arturo
 ---------------
@@ -78,12 +84,13 @@ to wire those together.
 
 [Arturo PR #2907]: https://github.com/arturo-lang/arturo/pull/2907
 
+
 Documentation
 -------------
 
-- [Action inputs](docs/API.md)
-- [Command line](docs/CLI.md)
-- [Programmatic usage and reporting](docs/PROGRAMMATIC.md)
-- [Example workflow](example/README.md)
-- [Contributing](CONTRIBUTING.md)
-- [Changelog](CHANGELOG.md)
+ -  [Action inputs](docs/API.md)
+ -  [Command line](docs/CLI.md)
+ -  [Programmatic usage and reporting](docs/PROGRAMMATIC.md)
+ -  [Example workflow](example/README.md)
+ -  [Contributing](CONTRIBUTING.md)
+ -  [Changelog](CHANGELOG.md)

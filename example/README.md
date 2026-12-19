@@ -22,10 +22,11 @@ with Arturo, and points the worker at the freshly built interpreter.
 ~~~~
 
 Set `ARTURO_BINARY` to the absolute path of the Arturo executable built by
-the job. Set the working directory to the Arturo checkout. The bytecode specs in PR #2907 import Snapshot directly. The
-example in this directory loads the same plugin through `config.art`.
+the job. Set the working directory to the Arturo checkout. The bytecode specs
+in PR #2907 import Snapshot directly. The example in this directory loads the
+same plugin through `config.art`.
 
-[Arturo PR #2907](https://github.com/arturo-lang/arturo/pull/2907) tracks the
+[Arturo PR #2907] tracks the
 native test migration.
 
 For a FreeBSD job, give the setup step the ID `unitt` and set
@@ -42,3 +43,5 @@ For a FreeBSD job, give the setup step the ID `unitt` and set
     cd arturo
     unitt --binary "$(command -v arturo)" --output failures
 ~~~~
+
+[Arturo PR #2907]: https://github.com/arturo-lang/arturo/pull/2907
