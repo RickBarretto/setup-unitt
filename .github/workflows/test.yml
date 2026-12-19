@@ -1,0 +1,62 @@
+name: Test setup-unitt
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: ${{ matrix.platform.os }} / ${{ matrix.distribution }}
+    runs-on: ${{ matrix.platform.runner }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        platform:
+          - {os: linux, runner: ubuntu-latest, arch: amd64}
+          - {os: macos, runner: macos-latest, arch: arm64}
+          - {os: windows, runner: windows-latest, arch: amd64}
+          - {os: freebsd, runner: ubuntu-latest, arch: amd64}
+        distribution: [bundled, script]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: arturo-lang/setup-arturo@v2
+        with:
+          token: ${{ github.token }}
+          from: latest
+          os: ${{ matrix.platform.os }}
+          arch: ${{ matrix.platform.arch }}
+      - name: Publish native Windows interpreter path
+        if: matrix.platform.os == 'windows'
+        shell: msys2 {0}
+        run: cygpath -aw "$(dirname "$(command -v arturo)")" >> "$GITHUB_PATH"
+      - name: Install Unitt and Snapshot
+        id: unitt
+        uses: ./
+        with:
+          version: '4.0.1'
+          distribution: ${{ matrix.distribution }}
+          plugins: snapshot@1.0.0
+          freebsd: ${{ matrix.platform.os == 'freebsd' }}
+      - name: Run the example
+        if: matrix.platform.os != 'freebsd'
+        shell: pwsh
+        working-directory: example
+        run: |
+          if ((unitt --version) -ne '4.0.1' -or $LASTEXITCODE -ne 0) {
+            throw 'Expected Unitt 4.0.1 on PATH'
+          }
+          unitt --binary (Get-Command arturo -CommandType Application).Source --output failures
+      - name: Run the example in FreeBSD
+        if: matrix.platform.os == 'freebsd'
+        shell: freebsd {0}
+        run: |
+          set -eu
+          export PATH="${{ steps.unitt.outputs.bin-dir }}:$HOME/.arturo/packages/bin:$PATH"
+          cd example
+          test "$(unitt --version)" = 4.0.1
+          unitt --binary "$(command -v arturo)" --output failures

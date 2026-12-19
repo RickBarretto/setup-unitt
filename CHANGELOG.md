@@ -4,7 +4,7 @@ Changelog
 Unreleased
 ----------
 
-- Define the proposed action inputs for pinned Unitt versions, bundled and
-  script distributions, and pinned plugins.
-- Document how workflows will use the installed command and select a locally
+- Install pinned Unitt versions in bundled or script mode and install pinned
+  plugins through Arturo.
+- Document how workflows use the installed command and select a locally
   built Arturo for native tests.
