@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   install:
-    name: ${{ matrix.platform.os }} / ${{ matrix.distribution }}
+    name: ${{ matrix.platform.os }} ${{ matrix.platform.arch }} / ${{ matrix.distribution }}
     runs-on: ${{ matrix.platform.runner }}
     timeout-minutes: 20
     strategy:
@@ -18,6 +18,8 @@ jobs:
       matrix:
         platform:
           - {os: linux, runner: ubuntu-latest, arch: amd64}
+          - {os: linux, runner: ubuntu-24.04-arm, arch: arm64}
+          - {os: macos, runner: macos-15-intel, arch: amd64}
           - {os: macos, runner: macos-latest, arch: arm64}
           - {os: windows, runner: windows-latest, arch: amd64}
           - {os: freebsd, runner: ubuntu-latest, arch: amd64}
