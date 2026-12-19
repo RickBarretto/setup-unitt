@@ -31,8 +31,8 @@ building the interpreter in the job, so a change to Arturo itself can be
 tested with the binary that change produced.
 
 > [!IMPORTANT]
-> The examples target the first stable release, `v1.0`. While that release
-> is pending, use a commit SHA from the action branch.
+> The examples use `v0.1` for the initial Arturo CI integration. `v1` will
+> follow once the integration passes in Arturo's CI.
 
 [At a glance](#at-a-glance) · [Installation](#installation) ·
 [Quick start](#quick-start) · [Run tests](#run-tests) ·
@@ -68,7 +68,7 @@ Quick start
 - uses: arturo-lang/setup-arturo@v2
   with:
     token: ${{ github.token }}
-- uses: RickBarretto/setup-unitt@v1.0
+- uses: RickBarretto/setup-unitt@v0.1
   with:
     version: '4.0.1'
     distribution: script
