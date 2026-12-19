@@ -41,7 +41,7 @@ runs:
         cat "$stage/package-path" >> "$GITHUB_PATH"
         printf '%s\n' "$bin_dir" >> "$GITHUB_PATH"
         printf 'bin-dir=%s\n' "$bin_dir" >> "$GITHUB_OUTPUT"
-    - name: Stage the installer for FreeBSD
+    - name: Stage the installer and packages for FreeBSD
       id: stage
       if: inputs.freebsd == 'true'
       shell: bash
@@ -52,7 +52,8 @@ runs:
         UNITT_PLUGINS: ${{ inputs.plugins }}
       run: |
         stage="$(mktemp -d setup-unitt.XXXXXXXX)"
-        cp "$GITHUB_ACTION_PATH/install.sh" "$stage/install.sh"
+        cp "$GITHUB_ACTION_PATH/install.sh" "$GITHUB_ACTION_PATH/package-inputs.sh" "$stage/"
+        bash "$GITHUB_ACTION_PATH/stage-freebsd.sh" "$stage"
         printf '%s\n' "$UNITT_VERSION" > "$stage/version"
         printf '%s\n' "$UNITT_DISTRIBUTION" > "$stage/distribution"
         printf '%s\n' "$UNITT_PLUGINS" > "$stage/plugins"

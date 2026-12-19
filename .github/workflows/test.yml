@@ -36,6 +36,17 @@ jobs:
         if: matrix.platform.os == 'windows'
         shell: msys2 {0}
         run: cygpath -aw "$(dirname "$(command -v arturo)")" >> "$GITHUB_PATH"
+      - name: Verify the FreeBSD package cache starts empty
+        if: matrix.platform.os == 'freebsd'
+        shell: freebsd {0}
+        run: |
+          set -eu
+          for directory in cache specs; do
+            path="$HOME/.arturo/packages/$directory"
+            if [ -d "$path" ]; then
+              test -z "$(ls -A "$path")"
+            fi
+          done
       - name: Install Unitt and Snapshot
         id: unitt
         uses: ./
@@ -58,7 +69,12 @@ jobs:
         shell: freebsd {0}
         run: |
           set -eu
+          packages="$HOME/.arturo/packages"
+          test -f "$packages/specs/snapshot/1.0.0.art"
+          test -f "$packages/cache/snapshot/1.0.0/src/snapshot.art"
+          arturo -e 'import "snapshot"!'
           export PATH="${{ steps.unitt.outputs.bin-dir }}:$HOME/.arturo/packages/bin:$PATH"
+          test -x "$(command -v snapshot)"
           cd example
           test "$(unitt --version)" = 4.0.1
           unitt --binary "$(command -v arturo)" --output failures

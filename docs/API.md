@@ -22,6 +22,14 @@ before reporting success. The `bin-dir` output identifies the launcher
 directory on all platforms. Inside a FreeBSD guest, add that directory to the
 guest's `PATH` before running tests.
 
+With `freebsd: 'true'`, the action uses Arturo on the Linux host to download
+the pinned plugins and resolve their registry dependencies in a temporary
+package home. Script mode also stages the pinned Unitt package there. The
+guest receives the package metadata and source through the synchronized
+workspace. Setup copies them into `~/.arturo/packages/specs` and
+`~/.arturo/packages/cache` and creates guest-local package launchers. In
+bundled mode the guest still downloads the Unitt release archive.
+
 Native bundle coverage
 ----------------------
 
