@@ -7,7 +7,7 @@ with Arturo, and points the worker at the freshly built interpreter.
 
 ~~~~ yaml
 - name: Set up Unitt
-  uses: RickBarretto/setup-unitt@v1.0.0
+  uses: RickBarretto/setup-unitt@v1.0
   with:
     version: '4.0.1'
     distribution: bundled

@@ -1,8 +1,8 @@
 Changelog
 =========
 
-1.0.0 (unreleased)
-------------------
+1.0 (unreleased)
+----------------
 
  -  Install pinned Unitt versions in bundled or script mode and install pinned
     plugins through Arturo.
