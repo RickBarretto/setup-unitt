@@ -1,17 +1,17 @@
 Contributing
 ============
 
-Exercise both installation modes in GitHub Actions when implementing the
-action. Use published versions and an archive that matches the runner.
-Run these commands in a step after setup from an Arturo project with specs.
+The [test workflow] exercises both installation modes on Linux, macOS,
+Windows, and FreeBSD. It installs Snapshot and runs the example suite with an
+explicit Arturo interpreter.
+
+To run the example locally after installing Unitt and Snapshot, use these
+commands from the repository root.
 
 ~~~~ sh
+cd example
 unitt --version
-unitt --output failures
+unitt --binary "$(command -v arturo)" --output failures
 ~~~~
 
-Check that the version matches the requested pin and that a spec can import
-an installed plugin. On Windows, exercise the command from PowerShell. For
-the Arturo integration, run the bundled CLI with `--binary` pointed at the
-Arturo executable built by the job. Check that an unavailable version or
-archive fails the setup step.
+[test workflow]: .github/workflows/test.yml

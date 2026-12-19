@@ -15,7 +15,9 @@ after requesting the corresponding package in the action's `plugins` input.
 See the [Unitt configuration guide] for how workers load plugins.
 
 `GITHUB_PATH` applies to subsequent steps in the GitHub Actions runner
-environment. If the workflow runs the tests inside a separate VM or container,
-install Unitt there and expose its launcher directory inside that environment.
+environment. For a FreeBSD guest, start the VM with workspace synchronization, make Arturo
+available in the guest, and set `freebsd: 'true'` on setup-unitt. In later
+`freebsd {0}` steps, prepend the action's `bin-dir` output and
+`$HOME/.arturo/packages/bin` to `PATH`.
 
 [Unitt configuration guide]: https://github.com/RickBarretto/unitt/blob/v4.0.1/docs/CONFIGURATION.md

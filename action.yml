@@ -1,0 +1,78 @@
+name: Setup Unitt
+description: Install a pinned Unitt runner and plugins for Arturo tests
+branding:
+  icon: check-circle
+  color: purple
+inputs:
+  version:
+    description: Exact Unitt version, such as 4.0.1
+    required: true
+  distribution:
+    description: Install the bundled executable or the Arturo package (script)
+    default: bundled
+  plugins:
+    description: Optional newline-separated package@version entries
+    default: ''
+  freebsd:
+    description: Install inside an existing VM Actions FreeBSD guest
+    default: 'false'
+outputs:
+  bin-dir:
+    description: Directory containing the installed Unitt launcher
+    value: ${{ steps.native.outputs.bin-dir || steps.guest.outputs.bin-dir }}
+runs:
+  using: composite
+  steps:
+    - name: Install Unitt on the runner
+      id: native
+      if: inputs.freebsd != 'true'
+      shell: bash
+      env:
+        UNITT_VERSION: ${{ inputs.version }}
+        UNITT_DISTRIBUTION: ${{ inputs.distribution }}
+        UNITT_PLUGINS: ${{ inputs.plugins }}
+      run: |
+        stage="$(mktemp -d "${RUNNER_TEMP}/setup-unitt.XXXXXXXX")"
+        bash "$GITHUB_ACTION_PATH/install.sh" "$stage"
+        bin_dir="$stage/bin"
+        if [[ "$RUNNER_OS" == Windows ]]; then
+          bin_dir="$(cygpath -aw "$bin_dir")"
+        fi
+        cat "$stage/package-path" >> "$GITHUB_PATH"
+        printf '%s\n' "$bin_dir" >> "$GITHUB_PATH"
+        printf 'bin-dir=%s\n' "$bin_dir" >> "$GITHUB_OUTPUT"
+    - name: Stage the installer for FreeBSD
+      id: stage
+      if: inputs.freebsd == 'true'
+      shell: bash
+      working-directory: ${{ github.workspace }}
+      env:
+        UNITT_VERSION: ${{ inputs.version }}
+        UNITT_DISTRIBUTION: ${{ inputs.distribution }}
+        UNITT_PLUGINS: ${{ inputs.plugins }}
+      run: |
+        stage="$(mktemp -d setup-unitt.XXXXXXXX)"
+        cp "$GITHUB_ACTION_PATH/install.sh" "$stage/install.sh"
+        printf '%s\n' "$UNITT_VERSION" > "$stage/version"
+        printf '%s\n' "$UNITT_DISTRIBUTION" > "$stage/distribution"
+        printf '%s\n' "$UNITT_PLUGINS" > "$stage/plugins"
+        printf 'directory=%s\n' "$stage" >> "$GITHUB_OUTPUT"
+    - name: Install Unitt in FreeBSD
+      if: inputs.freebsd == 'true'
+      shell: freebsd {0}
+      working-directory: ${{ github.workspace }}
+      run: |
+        set -eu
+        stage="$PWD/${{ steps.stage.outputs.directory }}"
+        export UNITT_VERSION="$(cat "$stage/version")"
+        export UNITT_DISTRIBUTION="$(cat "$stage/distribution")"
+        export UNITT_PLUGINS="$(cat "$stage/plugins")"
+        bash "$stage/install.sh" "$stage"
+    - name: Publish FreeBSD launcher location
+      id: guest
+      if: inputs.freebsd == 'true'
+      shell: bash
+      working-directory: ${{ github.workspace }}
+      run: |
+        bin_dir="$PWD/${{ steps.stage.outputs.directory }}/bin"
+        printf 'bin-dir=%s\n' "$bin_dir" >> "$GITHUB_OUTPUT"

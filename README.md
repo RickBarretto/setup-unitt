@@ -9,13 +9,12 @@
     <a href="LICENSE"><img src="https://img.shields.io/github/license/RickBarretto/setup-unitt?style=flat" alt="MIT License" /></a>
 </p>
 
-**setup-unitt** is a proposed reusable GitHub Action that installs a pinned
+**setup-unitt** is a reusable GitHub Action that installs a pinned
 version of [Unitt] and makes the `unitt` command available to later workflow
 steps.
 
 > [!IMPORTANT]
-> The action is in the design stage. The workflow snippets show the proposed
-> interface and use `<action-ref>` as a placeholder.
+> Replace `<action-ref>` with the commit or tag of setup-unitt you want to use.
 
 [At a glance](#at-a-glance) · [Installation](#installation) ·
 [Quick start](#quick-start) · [Run tests](#run-tests) ·
