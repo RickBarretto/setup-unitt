@@ -1,4 +1,4 @@
-<h1 align="center"><i>setup-unitt ❛<b>Ready, set, test!</b>❜</i></h1>
+<h1 align="center"><i>setup-unitt ❛<b>Lights, camera, Actions!</b>❜</i></h1>
 
 <p align="center">
     <i>Set up Unitt for Arturo tests in GitHub Actions.</i>
